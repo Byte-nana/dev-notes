@@ -1,6 +1,6 @@
 import { TbEditFilled, TbTrashFilled } from 'react-icons/tb';
 import Button from '../ui/Button';
-import { ItemState } from '../constants/itemState';
+import { ItemState } from '../constants/todo';
 
 export default function TodoItem({ item, onDelete, onChecked }) {
   return (

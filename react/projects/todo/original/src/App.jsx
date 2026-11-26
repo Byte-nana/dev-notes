@@ -2,7 +2,7 @@ import { useState } from 'react';
 import './App.css';
 import TodoForm from './components/TodoForm';
 import TodoItem from './components/TodoItem';
-import { ItemState } from './constants/itemState';
+import { ItemState } from './constants/todo';
 import TodoHeader from './components/TodoHeader';
 
 function App() {
