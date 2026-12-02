@@ -16,11 +16,7 @@ export default function TodoItem({ item, onDelete, onChecked }) {
       <Button>
         <TbEditFilled />
       </Button>
-      <Button
-        onClick={() => {
-          onDelete(item);
-        }}
-      >
+      <Button onClick={() => onDelete(item)}>
         <TbTrashFilled />
       </Button>
     </li>

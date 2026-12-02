@@ -4,25 +4,38 @@ import TodoForm from './components/TodoForm';
 import TodoItem from './components/TodoItem';
 import { FILTERS, ItemState } from './constants/todo';
 import TodoHeader from './components/TodoHeader';
+import {
+  addItemsOnStorage,
+  deleteItemOnStorage,
+  getValueFromStorage,
+  setValueOnStorage,
+  updateItemStateOnStorage,
+} from './util/localStorage';
 
 function App() {
-  const [items, setItems] = useState(initialItems);
+  const [items, setItems] = useState(initialiseItems);
   const [filter, setFilter] = useState(initialiseFilter);
 
   const filteredItems =
     filter === 'all' ? items : items.filter((item) => item.state === filter);
 
   const handleFilter = (state) => {
-    localStorage.filters = state;
+    setValueOnStorage('filters', state);
     return setFilter(state);
   };
 
-  const handleAdd = (newItem) => setItems((item) => [...item, newItem]);
+  const handleAdd = (newItem) => {
+    addItemsOnStorage(newItem);
+    setItems((item) => [...item, newItem]);
+  };
 
-  const handleDelete = (deleteItem) =>
+  const handleDelete = (deleteItem) => {
+    deleteItemOnStorage(deleteItem);
     setItems((items) => items.filter((item) => item.id !== deleteItem.id));
+  };
 
   const handleChecked = (checkItem) => {
+    updateItemStateOnStorage(checkItem);
     setItems((items) =>
       items.map((item) => {
         if (item.id === checkItem.id) {
@@ -55,13 +68,25 @@ function App() {
 
 export default App;
 
-const initialItems = [
-  { id: 1234, text: 'milk', state: 'active' },
-  { id: 12345, text: 'eggs', state: 'active' },
-];
+function initialiseItems() {
+  const storedItems = getValueFromStorage('items');
+
+  if (!storedItems) {
+    setValueOnStorage('items', []);
+    return [];
+  } else {
+    return storedItems;
+  }
+}
 
 function initialiseFilter() {
-  const storedFilter = localStorage.getItem('filter');
+  const storedFilter = getValueFromStorage('filters');
 
-  return FILTERS.includes(storedFilter) ? storedFilter : ItemState.all;
+  if (!FILTERS.includes(storedFilter)) {
+    setValueOnStorage('filters', ItemState.all);
+    return ItemState.all;
+  } else {
+    setValueOnStorage('filters', storedFilter);
+    return storedFilter;
+  }
 }

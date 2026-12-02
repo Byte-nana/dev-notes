@@ -1,16 +1,20 @@
 import { useState } from 'react';
 import { ThemeContext } from './ThemeContext.js';
+import {
+  getValueFromStorage,
+  setValueOnStorage,
+} from '../util/localStorage.js';
 
 export function ThemeContextProvider({ children }) {
-  const [theme, setTheme] = useState(initialTheme);
+  const [theme, setTheme] = useState(initialiseTheme);
 
   const handleTheme = () =>
     setTheme((theme) => {
       if (theme === 'dark') {
-        localStorage.theme = 'light';
+        setValueOnStorage('theme', 'light');
         return 'light';
       } else {
-        localStorage.theme = 'dark';
+        setValueOnStorage('theme', 'dark');
         return 'dark';
       }
     });
@@ -18,18 +22,18 @@ export function ThemeContextProvider({ children }) {
   return <ThemeContext value={{ theme, handleTheme }}>{children}</ThemeContext>;
 }
 
-const initialTheme = initialiseTheme();
-
 function initialiseTheme() {
+  const storedTheme = getValueFromStorage('theme');
+
   if (
-    localStorage.theme === 'dark' ||
+    storedTheme === 'dark' ||
     (!('theme' in localStorage) &&
       window.matchMedia('(prefers-color-scheme: dark)').matches)
   ) {
-    localStorage.theme = 'dark';
+    setValueOnStorage('theme', 'dark');
     return 'dark';
   } else {
-    localStorage.theme = 'light';
+    setValueOnStorage('theme', 'light');
     return 'light';
   }
 }

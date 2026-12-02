@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { FiPlus } from 'react-icons/fi';
+import { ItemState } from '../constants/todo';
 
 export default function TodoForm({ onAdd }) {
   const inputRef = useRef(null);
@@ -14,8 +15,13 @@ export default function TodoForm({ onAdd }) {
       return;
     }
 
-    const itemId = crypto.randomUUID();
-    onAdd({ id: itemId, text, state: 'active' });
+    const item = {
+      id: crypto.randomUUID(),
+      text,
+      state: ItemState.active,
+    };
+
+    onAdd(item);
     setText('');
     inputRef.current.focus();
   };
