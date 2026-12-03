@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './App.css';
 import { FILTERS, ItemState } from './constants/todo';
 import { setValueOnStorage, getValueFromStorage } from './util/localStorage.js';
@@ -10,9 +10,12 @@ function App() {
   const [filter, setFilter] = useState(initialiseFilter);
 
   const handleFilter = (state) => {
-    setValueOnStorage('filters', state);
     return setFilter(state);
   };
+
+  useEffect(() => {
+    setValueOnStorage('filters', filter);
+  }, [filter]);
 
   return (
     <ThemeContextProvider>
@@ -30,7 +33,6 @@ function initialiseFilter() {
     setValueOnStorage('filters', ItemState.all);
     return ItemState.all;
   } else {
-    setValueOnStorage('filters', storedFilter);
     return storedFilter;
   }
 }
