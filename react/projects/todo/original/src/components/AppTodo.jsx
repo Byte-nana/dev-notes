@@ -1,12 +1,9 @@
-import { useReducer } from 'react';
+import { useEffect, useReducer } from 'react';
 import TodoForm from './TodoForm';
 import TodoItem from './TodoItem';
 import {
-  addItemsOnStorage,
-  deleteItemOnStorage,
   getValueFromStorage,
   setValueOnStorage,
-  updateItemStateOnStorage,
 } from '../util/localStorage.js';
 import todoReducer from '../reducer/todo-reducer';
 
@@ -15,18 +12,19 @@ export default function AppTodo({ filter }) {
   const filteredItems =
     filter === 'all' ? items : items.filter((item) => item.state === filter);
 
+  useEffect(() => {
+    setValueOnStorage('items', items);
+  }, [items]);
+
   const handleAdd = (newItem) => {
-    addItemsOnStorage(newItem);
     dispatch({ type: 'added', newItem });
   };
 
   const handleDelete = (deleteItem) => {
-    deleteItemOnStorage(deleteItem);
     dispatch({ type: 'deleted', deleteItem });
   };
 
   const handleChecked = (checkItem) => {
-    updateItemStateOnStorage(checkItem);
     dispatch({ type: 'updated', checkItem });
   };
 
