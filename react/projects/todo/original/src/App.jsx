@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useReducer, useState } from 'react';
 import './App.css';
 import TodoForm from './components/TodoForm';
 import TodoItem from './components/TodoItem';
@@ -11,10 +11,13 @@ import {
   setValueOnStorage,
   updateItemStateOnStorage,
 } from './util/localStorage';
+import todoReducer from './reducer/todo-reducer';
 
 function App() {
-  const [items, setItems] = useState(initialiseItems);
+  const [items, dispatch] = useReducer(todoReducer, undefined, initialiseItems);
   const [filter, setFilter] = useState(initialiseFilter);
+
+  console.log(items);
 
   const filteredItems =
     filter === 'all' ? items : items.filter((item) => item.state === filter);
@@ -26,26 +29,17 @@ function App() {
 
   const handleAdd = (newItem) => {
     addItemsOnStorage(newItem);
-    setItems((item) => [...item, newItem]);
+    dispatch({ type: 'added', newItem });
   };
 
   const handleDelete = (deleteItem) => {
     deleteItemOnStorage(deleteItem);
-    setItems((items) => items.filter((item) => item.id !== deleteItem.id));
+    dispatch({ type: 'deleted', deleteItem });
   };
 
   const handleChecked = (checkItem) => {
     updateItemStateOnStorage(checkItem);
-    setItems((items) =>
-      items.map((item) => {
-        if (item.id === checkItem.id) {
-          return {
-            ...item,
-            state: `${item.state === ItemState.active ? ItemState.completed : ItemState.active}`,
-          };
-        } else return item;
-      }),
-    );
+    dispatch({ type: 'updated', checkItem });
   };
 
   return (
