@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light dark;
+
+  /* Primitive colours */
+  --color-white: #f2f2f2;
+  --color-cream: #eee8df;
+  --color-beige: #c4bcb0;
+  --color-blue: #3171c6;
+  --color-deep-ocean: #2c365a;
+  --color-black: #2d2d2d;
+  --color-pink: #b2818d;
+  --color-red: #aa081b;
+
+  /* Semantic colours */
+  --color-background: light-dark(var(--color-cream), var(--color-black));
+  --color-border: light-dark(var(--color-deep-ocean), var(--color-cream));
+  --color-text: light-dark(var(--color-black), var(--color-white));
+  --color-accent: light-dark(var(--color-blue), var(--color-pink));
+  --color-on-accent: var(--color-white);
+  --color-danger: var(--color-red);
+  --color-shadow: light-dark(var(--color-deep-ocean), var(--color-cream));
+  --color-scrollbar-track: var(--color-beige);
+  --color-scrollbar-thumb: light-dark(var(--color-blue), var(--color-pink));
+
+  /* Typography */
+  --font-family: 'GFS Didot', serif;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.5rem;
+
+  /* Spacing */
+  --space-sm: 0.5rem; /* 8px */
+  --space-md: 0.75rem; /* 12px */
+  --space-lg: 1rem; /* 16px */
+
+  /* Sizing */
+  --size-icon-sm: 1rem; /* 16px */
+  --size-icon-md: 1.25rem; /* 20px */
+  --size-icon-lg: 1.5rem; /* 24px */
+
+  --size-checkbox: 1.25rem;
+  --size-control: 2.75rem; /* 44px */
+
+  /* Layout */
+  --layout-max-width: 32rem; /* 512px */
+  --layout-header-height: 4rem; /* 64px */
+
+  /* Border width */
+  --border-width-thin: 1.5px;
+  --border-width-base: 2px;
+
+  /* Border Radius */
+  --raidus-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+
+  --ease-standard: ease-in-out;
+
+  --rotate-md: 10deg;
+  --rotate-lg: 15deg;
+
+  --scale-hover: 1.1;
+  --translate-y-active: 4px;
+
+  /* Shadow */
+  --shadow-pandel: 10px 13px 1px -3px var(--color-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+  }
+}
