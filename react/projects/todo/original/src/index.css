@@ -1,0 +1,16 @@
+body {
+  background: var(--color-background);
+  font-family: var(--font-family);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+}
+
+button,
+input[type='checkbox'] {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
