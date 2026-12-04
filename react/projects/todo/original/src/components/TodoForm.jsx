@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { FiPlus } from 'react-icons/fi';
 import { ItemState } from '../constants/todo';
+import Button from '../ui/Button';
 
 export default function TodoForm({ onAdd }) {
   const inputRef = useRef(null);
@@ -38,9 +39,9 @@ export default function TodoForm({ onAdd }) {
         value={text}
         onChange={handleChange}
       />
-      <button type='submit'>
+      <Button type='submit'>
         <FiPlus />
-      </button>
+      </Button>
     </form>
   );
 }
