@@ -29,7 +29,7 @@ export default function AppTodo({ filter }) {
   };
 
   return (
-    <>
+    <main>
       <ul>
         {filteredItems.map((item) => (
           <TodoItem
@@ -41,7 +41,7 @@ export default function AppTodo({ filter }) {
         ))}
       </ul>
       <TodoForm onAdd={handleAdd} />
-    </>
+    </main>
   );
 }
 

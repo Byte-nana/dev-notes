@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import './App.css';
+import styles from './App.module.css';
 import { FILTERS, ItemState } from './constants/todo';
 import { setValueOnStorage, getValueFromStorage } from './util/localStorage.js';
 import TodoHeader from './components/TodoHeader';
@@ -18,10 +18,12 @@ function App() {
   }, [filter]);
 
   return (
-    <ThemeContextProvider>
-      <TodoHeader onFilter={handleFilter} />
-      <AppTodo filter={filter} />
-    </ThemeContextProvider>
+    <section className={styles.container}>
+      <ThemeContextProvider>
+        <TodoHeader onFilter={handleFilter} />
+        <AppTodo filter={filter} />
+      </ThemeContextProvider>
+    </section>
   );
 }
 export default App;
