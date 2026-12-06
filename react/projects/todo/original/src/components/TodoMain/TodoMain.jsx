@@ -1,4 +1,5 @@
 import { useEffect, useReducer } from 'react';
+import styles from './TodoMain.module.css';
 import TodoForm from '../TodoForm.jsx';
 import TodoItem from '../TodoItem.jsx';
 import {
@@ -29,8 +30,8 @@ export default function TodoMain({ filter }) {
   };
 
   return (
-    <main>
-      <ul>
+    <main className={styles.main}>
+      <ul className={styles.items}>
         {filteredItems.map((item) => (
           <TodoItem
             key={item.id}

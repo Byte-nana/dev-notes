@@ -43,6 +43,7 @@
 
   /* Layout */
   --layout-max-width: 32rem; /* 512px */
+  --layout-max-height: 20rem;
   --layout-header-height: 4rem; /* 64px */
 
   /* Border width */
@@ -61,13 +62,13 @@
   --ease-standard: ease-in-out;
 
   --rotate-md: 10deg;
-  --rotate-lg: 15deg;
+  --rotate-lg: 20deg;
 
   --scale-hover: 1.2;
   --translate-y-active: 4px;
 
   /* Shadow */
-  --shadow-pandel: 10px 13px 1px -3px var(--color-shadow);
+  --shadow-panel: 10px 13px 1px -3px var(--color-shadow);
 }
 
 @media (prefers-reduced-motion: reduce) {
