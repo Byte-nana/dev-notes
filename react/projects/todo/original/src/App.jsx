@@ -3,8 +3,8 @@ import styles from './App.module.css';
 import { FILTERS, ItemState } from './constants/todo';
 import { setValueOnStorage, getValueFromStorage } from './util/localStorage.js';
 import TodoHeader from './components/TodoHeader/TodoHeader.jsx';
-import AppTodo from './components/AppTodo.jsx';
 import { ThemeContextProvider } from './context/ThemeContextProvider.jsx';
+import TodoMain from './components/TodoMain/TodoMain.jsx';
 
 function App() {
   const [filter, setFilter] = useState(initialiseFilter);
@@ -21,7 +21,7 @@ function App() {
     <section className={styles.container}>
       <ThemeContextProvider>
         <TodoHeader filter={filter} onFilter={handleFilter} />
-        <AppTodo filter={filter} />
+        <TodoMain filter={filter} />
       </ThemeContextProvider>
     </section>
   );

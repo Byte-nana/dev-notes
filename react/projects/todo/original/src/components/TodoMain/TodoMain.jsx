@@ -1,13 +1,13 @@
 import { useEffect, useReducer } from 'react';
-import TodoForm from './TodoForm';
-import TodoItem from './TodoItem';
+import TodoForm from '../TodoForm.jsx';
+import TodoItem from '../TodoItem.jsx';
 import {
   getValueFromStorage,
   setValueOnStorage,
-} from '../util/localStorage.js';
-import todoReducer from '../reducer/todo-reducer';
+} from '../../util/localStorage.js';
+import todoReducer from '../../reducer/todo-reducer.js';
 
-export default function AppTodo({ filter }) {
+export default function TodoMain({ filter }) {
   const [items, dispatch] = useReducer(todoReducer, undefined, initialiseItems);
   const filteredItems =
     filter === 'all' ? items : items.filter((item) => item.state === filter);
