@@ -1,15 +1,19 @@
-import { useEffect, useReducer } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import styles from './TodoMain.module.css';
 import TodoForm from '../TodoForm.jsx';
-import TodoItem from '../TodoItem.jsx';
+import TodoItem from '../TodoItem/TodoItem.jsx';
 import {
   getValueFromStorage,
   setValueOnStorage,
 } from '../../util/localStorage.js';
 import todoReducer from '../../reducer/todo-reducer.js';
+import { ItemState } from '../../constants/todo.js';
 
 export default function TodoMain({ filter }) {
+  const listRef = useRef(null);
   const [items, dispatch] = useReducer(todoReducer, undefined, initialiseItems);
+  const [scrollTrigger, setScrollTrigger] = useState(0);
+
   const filteredItems =
     filter === 'all' ? items : items.filter((item) => item.state === filter);
 
@@ -17,8 +21,18 @@ export default function TodoMain({ filter }) {
     setValueOnStorage('items', items);
   }, [items]);
 
+  useEffect(() => {
+    const list = listRef.current;
+
+    if (scrollTrigger <= 0 || !list) return;
+    list.scrollTop = list.scrollHeight;
+  }, [scrollTrigger]);
+
   const handleAdd = (newItem) => {
     dispatch({ type: 'added', newItem });
+    if (filter !== ItemState.completed) {
+      setScrollTrigger((prev) => prev + 1);
+    }
   };
 
   const handleDelete = (deleteItem) => {
@@ -31,7 +45,7 @@ export default function TodoMain({ filter }) {
 
   return (
     <main className={styles.main}>
-      <ul className={styles.items}>
+      <ul className={styles.items} ref={listRef}>
         {filteredItems.map((item) => (
           <TodoItem
             key={item.id}
