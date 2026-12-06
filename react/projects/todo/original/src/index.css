@@ -1,3 +1,11 @@
+html.light {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
 body {
   background: var(--color-background);
   font-family: var(--font-family);

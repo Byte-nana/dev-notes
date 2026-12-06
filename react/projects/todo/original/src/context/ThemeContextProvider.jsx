@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ThemeContext } from './ThemeContext.js';
 import {
   getValueFromStorage,
@@ -11,13 +11,16 @@ export function ThemeContextProvider({ children }) {
   const handleTheme = () =>
     setTheme((theme) => {
       if (theme === 'dark') {
-        setValueOnStorage('theme', 'light');
         return 'light';
       } else {
-        setValueOnStorage('theme', 'dark');
         return 'dark';
       }
     });
+
+  useEffect(() => {
+    setValueOnStorage('theme', theme);
+    toggleThemeClass(theme);
+  }, [theme]);
 
   return <ThemeContext value={{ theme, handleTheme }}>{children}</ThemeContext>;
 }
@@ -35,5 +38,15 @@ function initialiseTheme() {
   } else {
     setValueOnStorage('theme', 'light');
     return 'light';
+  }
+}
+
+function toggleThemeClass(theme) {
+  if (theme === 'dark') {
+    document.documentElement.classList.remove('light');
+    document.documentElement.classList.add('dark');
+  } else {
+    document.documentElement.classList.remove('dark');
+    document.documentElement.classList.add('light');
   }
 }
