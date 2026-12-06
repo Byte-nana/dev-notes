@@ -7,7 +7,7 @@ body {
 }
 
 .container {
-  width: 60vw;
+  width: 90vw;
   max-width: var(--layout-max-width);
   display: flex;
   flex-direction: column;

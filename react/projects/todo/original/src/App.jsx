@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import styles from './App.module.css';
 import { FILTERS, ItemState } from './constants/todo';
 import { setValueOnStorage, getValueFromStorage } from './util/localStorage.js';
-import TodoHeader from './components/TodoHeader';
+import TodoHeader from './components/TodoHeader/TodoHeader.jsx';
 import AppTodo from './components/AppTodo.jsx';
 import { ThemeContextProvider } from './context/ThemeContextProvider.jsx';
 
@@ -20,7 +20,7 @@ function App() {
   return (
     <section className={styles.container}>
       <ThemeContextProvider>
-        <TodoHeader onFilter={handleFilter} />
+        <TodoHeader filter={filter} onFilter={handleFilter} />
         <AppTodo filter={filter} />
       </ThemeContextProvider>
     </section>
