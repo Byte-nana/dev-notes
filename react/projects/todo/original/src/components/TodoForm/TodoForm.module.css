@@ -1,0 +1,57 @@
+.form {
+  width: 100%;
+  height: var(--size-control);
+  display: flex;
+  align-items: center;
+  border: var(--border-width-base) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.textInput {
+  flex: 1 1 0%;
+  min-height: var(--size-control);
+  padding-left: var(--space-sm);
+  border-right: 2px solid var(--color-border);
+}
+.textInput::placeholder {
+  color: var(--color-text);
+  opacity: 0.8;
+  font-style: italic;
+}
+
+.submitBtn {
+  width: calc(var(--size-control) * 1.5);
+  height: var(--size-control);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: calc(var(--font-size-lg) * 1.5);
+}
+
+@media (hover: hover) {
+  .submitBtn:hover svg {
+    animation: bounce calc(var(--duration-slow) * 3) var(--ease-standard)
+      infinite;
+  }
+}
+
+@keyframes bounce {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(var(--scale-hover));
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submitBtn:hover svg {
+    animation: none;
+  }
+}

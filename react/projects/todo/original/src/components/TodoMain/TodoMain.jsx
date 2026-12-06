@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import styles from './TodoMain.module.css';
-import TodoForm from '../TodoForm.jsx';
+import TodoForm from '../TodoForm/TodoForm.jsx';
 import TodoItem from '../TodoItem/TodoItem.jsx';
 import {
   getValueFromStorage,

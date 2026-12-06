@@ -1,7 +1,8 @@
+import styles from './TodoForm.module.css';
 import { useRef, useState } from 'react';
 import { FiPlus } from 'react-icons/fi';
-import { ItemState } from '../constants/todo';
-import Button from '../ui/Button';
+import { ItemState } from '../../constants/todo';
+import Button from '../../ui/Button';
 
 export default function TodoForm({ onAdd }) {
   const inputRef = useRef(null);
@@ -30,16 +31,18 @@ export default function TodoForm({ onAdd }) {
   const handleChange = (e) => setText(e.target.value);
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className={styles.form} onSubmit={handleSubmit}>
       <input
+        className={styles.textInput}
         type='text'
         name='text'
         id='text'
         ref={inputRef}
         value={text}
         onChange={handleChange}
+        placeholder='Add Task'
       />
-      <Button type='submit'>
+      <Button className={styles.submitBtn} type='submit'>
         <FiPlus />
       </Button>
     </form>
