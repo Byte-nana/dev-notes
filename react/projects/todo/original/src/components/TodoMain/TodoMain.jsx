@@ -43,6 +43,10 @@ export default function TodoMain({ filter }) {
     dispatch({ type: 'updated', checkItem });
   };
 
+  const handleEditText = (editItem) => {
+    dispatch({ type: 'edited', editItem });
+  };
+
   return (
     <main className={styles.main}>
       <ul className={styles.items} ref={listRef}>
@@ -52,6 +56,7 @@ export default function TodoMain({ filter }) {
             item={item}
             onDelete={handleDelete}
             onChecked={handleChecked}
+            onEditText={handleEditText}
           />
         ))}
       </ul>

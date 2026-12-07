@@ -3,9 +3,11 @@ import { useState } from 'react';
 import TodoEdit from '../TodoEdit/TodoEdit.jsx';
 import Todo from '../Todo/Todo.jsx';
 
-export default function TodoItem({ item, onDelete, onChecked }) {
+export default function TodoItem({ item, onDelete, onChecked, onEditText }) {
   const [editMode, setEditMode] = useState(false);
-  const handleEdit = () => setEditMode((mode) => !mode);
+  const handleEditMode = () => {
+    setEditMode((mode) => !mode);
+  };
 
   return (
     <li className={styles.item}>
@@ -14,10 +16,16 @@ export default function TodoItem({ item, onDelete, onChecked }) {
           item={item}
           onDelete={onDelete}
           onChecked={onChecked}
-          onEdit={handleEdit}
+          onEditMode={handleEditMode}
         />
       )}
-      {editMode && <TodoEdit />}
+      {editMode && (
+        <TodoEdit
+          item={item}
+          onEditMode={handleEditMode}
+          onEditText={onEditText}
+        />
+      )}
     </li>
   );
 }

@@ -23,6 +23,16 @@ export default function todoReducer(items, action) {
         } else return item;
       });
     }
+    case 'edited': {
+      const { editItem } = action;
+      return items.map((item) => {
+        if (item.id === editItem.id) {
+          return { ...item, text: editItem.text };
+        } else {
+          return item;
+        }
+      });
+    }
     default:
       throw new Error(`Unknow action type: ${action}`);
   }
