@@ -1,0 +1,67 @@
+.text {
+  flex: 1 1 0;
+  padding-left: var(--space-md);
+  border-bottom: var(--border-width-thin) solid var(--color-border);
+  color: var(--color-accent);
+  outline: none;
+}
+
+.confirmBtn,
+.cancelBtn {
+  width: var(--size-control);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: var(--space-sm);
+  padding-block: calc(var(--space-sm) / 2);
+  border: var(--border-width-base) solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--color-on-accent);
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.confirmBtn {
+  background-color: var(--color-accent);
+}
+
+.cancelBtn {
+  background-color: var(--color-danger);
+  margin-right: calc(var(--space-lg) * 3);
+}
+
+@media (hover: hover) {
+  .confirmBtn:hover,
+  .cancelBtn:hover {
+    background-color: transparent;
+  }
+  .confirmBtn:hover {
+    border: var(--border-width-base) solid var(--color-accent);
+    color: var(--color-accent);
+  }
+  .cancelBtn:hover {
+    border: var(--border-width-base) solid var(--color-danger);
+    color: var(--color-danger);
+  }
+}
+
+.confirmBtn:active,
+.cancelBtn:active {
+  transform: translateY(var(--translate-y-active));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirmBtn:hover {
+    background-color: var(--color-accent);
+    border: var(--border-width-base) solid transparent;
+    color: var(--color-on-accent);
+  }
+  .cancelBtn:hover {
+    background-color: var(--color-danger);
+    border: var(--border-width-base) solid transparent;
+    color: var(--color-on-accent);
+  }
+  .confirmBtn:active,
+  .cancelBtn:active {
+    transform: translateY(0);
+  }
+}

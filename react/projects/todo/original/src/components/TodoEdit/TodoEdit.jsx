@@ -1,3 +1,4 @@
+import styles from './TodoEdit.module.css';
 import { useRef, useState } from 'react';
 import Button from '../../ui/Button';
 import { FaCheck, FaXmark } from 'react-icons/fa6';
@@ -30,16 +31,21 @@ export default function TodoEdit({ item, onEditMode, onEditText }) {
   return (
     <>
       <input
+        className={styles.text}
         ref={inputRef}
         type='text'
+        name='text'
         value={editText}
         onChange={(e) => setEditText(e.target.value)}
         autoFocus
       />
-      <Button onClick={() => handleConfirm({ ...item, text: editText })}>
+      <Button
+        className={styles.confirmBtn}
+        onClick={() => handleConfirm({ ...item, text: editText })}
+      >
         <FaCheck />
       </Button>
-      <Button onClick={handleCancel}>
+      <Button className={styles.cancelBtn} onClick={handleCancel}>
         <FaXmark />
       </Button>
     </>
