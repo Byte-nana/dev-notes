@@ -8,6 +8,7 @@ import {
 } from '../../util/localStorage.js';
 import todoReducer from '../../reducer/todo-reducer.js';
 import { ItemState } from '../../constants/todo.js';
+import EditModeContextProvider from '../../context/EditModeContextProvider.jsx';
 
 export default function TodoMain({ filter }) {
   const listRef = useRef(null);
@@ -49,17 +50,19 @@ export default function TodoMain({ filter }) {
 
   return (
     <main className={styles.main}>
-      <ul className={styles.items} ref={listRef}>
-        {filteredItems.map((item) => (
-          <TodoItem
-            key={item.id}
-            item={item}
-            onDelete={handleDelete}
-            onChecked={handleChecked}
-            onEditText={handleEditText}
-          />
-        ))}
-      </ul>
+      <EditModeContextProvider>
+        <ul className={styles.items} ref={listRef}>
+          {filteredItems.map((item) => (
+            <TodoItem
+              key={item.id}
+              item={item}
+              onDelete={handleDelete}
+              onChecked={handleChecked}
+              onEditText={handleEditText}
+            />
+          ))}
+        </ul>
+      </EditModeContextProvider>
       <TodoForm onAdd={handleAdd} />
     </main>
   );

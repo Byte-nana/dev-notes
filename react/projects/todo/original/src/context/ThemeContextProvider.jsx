@@ -5,7 +5,7 @@ import {
   setValueOnStorage,
 } from '../util/localStorage.js';
 
-export function ThemeContextProvider({ children }) {
+export default function ThemeContextProvider({ children }) {
   const [theme, setTheme] = useState(initialiseTheme);
 
   const handleTheme = () =>
