@@ -16,6 +16,11 @@
   transition: transform var(--duration-normal) var(--ease-standard);
 }
 
+.checkbox:checked + .text {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-border);
+}
+
 .checkbox:active {
   transform: translateY(var(--translate-y-active));
 }
