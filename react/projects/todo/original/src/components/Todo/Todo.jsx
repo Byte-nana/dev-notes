@@ -22,18 +22,22 @@ export default function Todo({
       />
       <span className={styles.text}>{item.text}</span>
       <div className={styles.item__buttonBox}>
-        <Button
-          className={styles.editBtn}
-          onClick={() => {
-            if (editing) {
-              alert('Please finish your editing first☺️');
-            } else {
-              onEditMode();
-            }
-          }}
-        >
-          <TbEditFilled />
-        </Button>
+        {item.state === ItemState.active ? (
+          <Button
+            className={styles.editBtn}
+            onClick={() => {
+              if (editing) {
+                alert('Please finish your editing first☺️');
+              } else {
+                onEditMode();
+              }
+            }}
+          >
+            <TbEditFilled />
+          </Button>
+        ) : (
+          ''
+        )}
         <Button className={styles.deleteBtn} onClick={() => onDelete(item)}>
           <TbTrashFilled />
         </Button>
