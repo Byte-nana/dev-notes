@@ -14,17 +14,18 @@ export default function TodoHeader({ filter, onFilter }) {
           {theme === 'dark' ? <BsSunFill /> : <BsFillMoonStarsFill />}
         </Button>
       }
-      <div className={styles.filters}>
+      <ul className={styles.filters}>
         {FILTERS.map((state) => (
-          <Button
-            key={state}
-            className={`${styles.filterBtn} ${filter === state ? styles.selected : ''}`}
-            onClick={() => onFilter(state)}
-          >
-            {state}
-          </Button>
+          <li key={state}>
+            <Button
+              className={`${styles.filterBtn} ${filter === state ? styles.selected : ''}`}
+              onClick={() => onFilter(state)}
+            >
+              {state}
+            </Button>
+          </li>
         ))}
-      </div>
+      </ul>
     </header>
   );
 }
