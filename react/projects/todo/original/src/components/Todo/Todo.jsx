@@ -16,11 +16,13 @@ export default function Todo({
         className={styles.checkbox}
         type='checkbox'
         name='checkbox'
-        id='checkbox'
+        id={`checkbox${item.id}`}
         checked={item.state === ItemState.active ? false : true}
         onChange={() => onChecked(item)}
       />
-      <span className={styles.text}>{item.text}</span>
+      <label className={styles.text} htmlFor={`checkbox${item.id}`}>
+        {item.text}
+      </label>
       <div className={styles.item__buttonBox}>
         {item.state === ItemState.active ? (
           <Button
