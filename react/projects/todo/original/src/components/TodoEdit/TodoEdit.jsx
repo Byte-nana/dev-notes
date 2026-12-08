@@ -1,7 +1,8 @@
 import styles from './TodoEdit.module.css';
+import { FaCheck, FaXmark } from 'react-icons/fa6';
 import { useRef, useState } from 'react';
 import Button from '../../ui/Button';
-import { FaCheck, FaXmark } from 'react-icons/fa6';
+
 export default function TodoEdit({ item, onEditMode, onEditText }) {
   const inputRef = useRef(null);
   const [editText, setEditText] = useState(item.text);

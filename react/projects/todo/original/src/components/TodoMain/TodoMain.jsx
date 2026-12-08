@@ -1,17 +1,18 @@
-import { useEffect, useReducer, useRef, useState } from 'react';
 import styles from './TodoMain.module.css';
-import TodoForm from '../TodoForm/TodoForm.jsx';
-import TodoItem from '../TodoItem/TodoItem.jsx';
+import { useEffect, useReducer, useRef, useState } from 'react';
+import { ItemState } from '../../constants/todo.js';
 import {
   getValueFromStorage,
   setValueOnStorage,
 } from '../../util/localStorage.js';
-import todoReducer from '../../reducer/todo-reducer.js';
-import { ItemState } from '../../constants/todo.js';
 import EditModeContextProvider from '../../context/EditModeContextProvider.jsx';
+import todoReducer from '../../reducer/todo-reducer.js';
+import TodoForm from '../TodoForm/TodoForm.jsx';
+import TodoItem from '../TodoItem/TodoItem.jsx';
 
 export default function TodoMain({ filter }) {
   const listRef = useRef(null);
+
   const [items, dispatch] = useReducer(todoReducer, undefined, initialiseItems);
   const [scrollTrigger, setScrollTrigger] = useState(0);
 
@@ -26,11 +27,13 @@ export default function TodoMain({ filter }) {
     const list = listRef.current;
 
     if (scrollTrigger <= 0 || !list) return;
+
     list.scrollTop = list.scrollHeight;
   }, [scrollTrigger]);
 
   const handleAdd = (newItem) => {
     dispatch({ type: 'added', newItem });
+
     if (filter !== ItemState.completed) {
       setScrollTrigger((prev) => prev + 1);
     }
